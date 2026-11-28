@@ -1266,6 +1266,12 @@ MonoBehaviour:
   brush: {fileID: 4791837836187930196, guid: b3b0f76fd9d4bcf47966f0e95137b3ac, type: 3}
   <TotalSeconds>k__BackingField: 20
   ghostCursor: {fileID: 900000003, guid: bab106fb85014e918ec1b01e05e944f8, type: 3}
+  ghostCursorUp:
+    texture: {fileID: 2800000, guid: 438c57209874b5f4583609ed0c6b230b, type: 3}
+    hotspot: {x: 130, y: 130}
+  ghostCursorDown:
+    texture: {fileID: 2800000, guid: 7789f4b332ccf3b48b901b588d4332ed, type: 3}
+    hotspot: {x: 130, y: 130}
 --- !u!4 &394216950
 Transform:
   m_ObjectHideFlags: 0
