@@ -118,9 +118,9 @@ public partial class GameManager : MonoBehaviour
     {
         foreach (SpriteRenderer stroke in this.strokes)
         {
-            GameObject.Destroy(stroke);
+            if (stroke != null)
+                Destroy(stroke.gameObject);
         }
-        this.strokes.Clear();
     }
 
     public void EndGame(in bool win)

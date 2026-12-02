@@ -80,7 +80,7 @@ public partial class GameManager
         this.forgivePosition = null;
         this.completedShapes.Clear();
         foreach (ShapeBehaviour shape in this.shapes)
-            shape.Reset();
+            shape.ResetShape();
         this.ClearStrokes();
     }
 

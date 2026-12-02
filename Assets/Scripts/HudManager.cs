@@ -12,6 +12,6 @@ public class HudManager : MonoBehaviour
 
     void Update()
     {
-        this.timer.SetText("{}", math.ceil(this.Game.SecondsRemaining));
+        this.timer.SetText("{0:0}", math.max(0f, math.ceil(this.Game.SecondsRemaining)));
     }
 }
