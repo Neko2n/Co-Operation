@@ -21,10 +21,10 @@ public class HudManager : MonoBehaviour
     {
         this.timer.SetText("{0:0}", math.max(0f, math.ceil(this.Game.SecondsRemaining)));
         if (this.patientText != null)
-            this.patientText.SetText("Patient {0}", (float)this.rounds.Round);
+            this.patientText.SetText("Patient No. {0}", (float)this.rounds.Round);
         if (this.incisionText != null)
-            this.incisionText.SetText("Incisions {0}/{1}", (float)this.Game.CompletedCount, (float)this.Game.shapes.Count);
+            this.incisionText.SetText("Incisions: {0}/{1}", (float)this.Game.CompletedCount, (float)this.Game.shapes.Count);
         if (this.ghostText != null)
-            this.ghostText.SetText("Past selves: {0}", (float)this.Game.GhostCount);
+            this.ghostText.SetText("Assisting Surgeons: {0}", (float)this.Game.GhostCount);
     }
 }

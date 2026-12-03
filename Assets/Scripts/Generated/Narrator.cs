@@ -28,24 +28,25 @@ public class Narrator : MonoBehaviour
 
         this.rounds.RoundStarted += round =>
         {
-            if (round == 1) this.Say("Trace each incision along its line. Don't slip off.");
-            if (round == 2) this.Say("Two incisions. Lift your scalpel to move between them.");
-            if (round == 4) this.Say("It's getting crowded in here. Work fast.");
+            if (round == 1) this.Say("Listen. Carefully trace each incision. Do not cut outside of the demarcation, or we will be forced to restart.");
+            if (round == 2) this.Say("This patient requires two incisions.");
+            if (round == 4) this.Say("This one's a doozy. Precision first!");
         };
-        this.game.ShapeMissed += _ => this.Say("Steady! Slip off the line and the incision reopens.");
-        this.game.ShapeCompleted += _ => this.Say("Clean cut.");
+        this.game.ShapeMissed += _ => this.Say("You-- !? Why would you injure the patient!");
+        this.game.ShapeCompleted += _ => this.Say("Well cut.");
         this.game.Rewound += ghosts =>
         {
             if (ghosts == 1)
             {
-                this.SayNow("Out of time! Rewinding...");
-                this.Say("That cursor is you, from before. Let it help.");
-                this.Say("Never touch your past self. Time can't take it.");
+                this.SayNow("We're out of time! I'm sending you back.");
+                this.Say("This cursor is you, from before. Sometimes two scalpels is better than one.");
+                this.Say("If your blades touch, the universe collapses.");
+                this.Say("No I'm not joking.");
             }
             if (ghosts == 3) this.Say("Three of you now. Careful.");
         };
-        this.rounds.RoundWon += _ => this.Say("Patient stable. Good work.");
-        this.rounds.RunEnded += (_, _) => this.SayNow("Time has collapsed.", false);
+        this.rounds.RoundWon += _ => this.Say("Patient is stable. Well done.");
+        this.rounds.RunEnded += (_, _) => this.SayNow("Good job. . . . . NOT. Jackass.", false);
     }
 
     void Update()
@@ -66,7 +67,7 @@ public class Narrator : MonoBehaviour
         }
     }
 
-    // once = skip lines already said this session
+    //once = skip lines said this session
     public void Say(string line, bool once = true)
     {
         if (once && !this.said.Add(line))
@@ -74,7 +75,7 @@ public class Narrator : MonoBehaviour
         this.queue.Enqueue(line);
     }
 
-    // interrupts whatever is showing
+    //interrupts whatever is showing
     public void SayNow(string line, bool once = true)
     {
         if (once && !this.said.Add(line))
