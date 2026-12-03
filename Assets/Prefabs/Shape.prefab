@@ -50,7 +50,7 @@ MonoBehaviour:
   nodeCountRange: {x: 10, y: 40}
   angleJitter: 0.05
   dotPrefab: {fileID: 6963080705502437810, guid: c0d61e2c354c0ee4b958e52ee07d116d, type: 3}
-  successRadius: 0.85
+  successRadius: 0.4
   requiredCoverage: 0.8
   lineMaterial: {fileID: 2100000, guid: 32215c8d7f84a224fa982f57a4e0482b, type: 2}
   traceColor: {r: 0.88140154, g: 0.3076589, b: 0.3532109, a: 1}
