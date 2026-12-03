@@ -34,6 +34,8 @@ public partial class GameManager : MonoBehaviour
             return;
         if (this.TickRewindPause())
             return;
+        if (this.TickTimeUpBurst())
+            return;
 
         if (this.shapes.Count > 0 && this.completedShapes.Count >= this.shapes.Count)
         {
@@ -44,7 +46,7 @@ public partial class GameManager : MonoBehaviour
         this.SecondsRemaining -= Time.deltaTime;
         if (this.SecondsRemaining <= 0)
         {
-            this.Rewind();
+            this.StartTimeUpBurst();
             return;
         }
 
