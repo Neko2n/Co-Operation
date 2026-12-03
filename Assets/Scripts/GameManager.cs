@@ -51,7 +51,7 @@ public partial class GameManager : MonoBehaviour
         Mouse? mouse = Mouse.current;
         if (mouse == null)
             return;
-        if (mouse.leftButton.isPressed)
+        if (this.IsScalpelDown(mouse))
             this.DrawAt(GameplayPlane.ScreenToPlane(Camera.main, mouse.position.ReadValue()), 0);
         else
             this.tracingShape = null; //lifting the scalpel is safe; sliding off is punished
@@ -105,6 +105,7 @@ public partial class GameManager : MonoBehaviour
             this.tracingShape.ResetShape();
             this.ShapeMissed?.Invoke(this.tracingShape);
             this.tracingShape = null;
+            this.CancelScalpelHold();
         }
         if (!onTracingShape)
             this.tracingShape = firstHit;

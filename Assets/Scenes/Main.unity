@@ -3485,6 +3485,8 @@ MonoBehaviour:
   fishMaterial: {fileID: 2100000, guid: 4cd406689af3473f8feea7a12f3c6646, type: 2}
   maxSize: {x: 34, y: 15}
   topHeight: -0.1
+  game: {fileID: 394216949}
+  missClip: {fileID: 8300000, guid: 87f09b87d829c0e4492e0cb4d3174c88, type: 3}
 --- !u!1 &3000001001
 GameObject:
   m_ObjectHideFlags: 0
