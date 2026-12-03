@@ -83,12 +83,12 @@ public class RoundManager : MonoBehaviour
 
     void Update()
     {
-        //click or space moves on to the next patient (menu buttons can call NextRound too)
+        //space moves on to the next patient (menu buttons can call NextRound too)
         if (!this.AwaitingNextRound)
             return;
         bool click = Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
         bool space = Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame;
-        if (click || space)
+        if (space)
             this.NextRound();
     }
 

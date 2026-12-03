@@ -79,6 +79,13 @@ public class Narrator : MonoBehaviour
 
     void Update()
     {
+        //hide + freeze while paused
+        bool paused = Time.timeScale == 0f;
+        if (this.current != null)
+            this.SetVisible(!paused);
+        if (paused)
+            return;
+
         if (this.current == null)
         {
             if (this.queue.Count == 0)
@@ -87,7 +94,7 @@ public class Narrator : MonoBehaviour
             this.Show(next.line, next.mood);
         }
 
-        this.elapsed += Time.unscaledDeltaTime;
+        this.elapsed += Time.deltaTime;
         int visible = Mathf.FloorToInt(this.elapsed * this.charsPerSecond);
         this.text.maxVisibleCharacters = visible;
         this.AnimateHead(visible);
