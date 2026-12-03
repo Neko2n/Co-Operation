@@ -10,11 +10,20 @@ public class MenuManager : MonoBehaviour
 {
     [SerializeField] private RoundManager rounds = null!;
 
+    [Header("Panels")]
+    [SerializeField] private GameObject titleMenu = null!;
+    [SerializeField] private GameObject creditsMenu = null!;
+
     [Tooltip("Shown after each patient is saved.")]
     [SerializeField] private GameObject winMenu = null!;
 
     [Tooltip("Shown when the run ends.")]
     [SerializeField] private GameObject loseMenu = null!;
+
+    [SerializeField] private GameObject? hud;
+
+    [Header("Text (optional)")]
+    [SerializeField] private TMP_Text? bestText;
 
     [Tooltip("Optional text on the win menu.")]
     [SerializeField] private TMP_Text? winText;
@@ -24,31 +33,57 @@ public class MenuManager : MonoBehaviour
 
     void Awake()
     {
-        this.HideAll();
-        this.rounds.RoundStarted += _ => this.HideAll();
+        this.rounds.RoundStarted += _ => this.ShowOnly(null, true);
         this.rounds.RoundWon += this.ShowWin;
         this.rounds.RunEnded += this.ShowLose;
     }
+
+    void Start() => this.ShowTitle();
 
     //press R on game over screen to restart
     void Update()
     {
         Keyboard? keyboard = Keyboard.current;
-        if (this.loseMenu.activeSelf && keyboard != null && keyboard.rKey.wasPressedThisFrame)
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        if (keyboard == null)
+            return;
+        if (this.loseMenu.activeSelf && keyboard.rKey.wasPressedThisFrame)
+            this.Retry();
+        if (this.creditsMenu.activeSelf && keyboard.escapeKey.wasPressedThisFrame)
+            this.ShowTitle();
     }
 
+    public void StartGame() => this.rounds.StartRun();
 
-    private void HideAll()
+    public void Retry() => this.rounds.StartRun();
+
+    public void ShowCredits() => this.ShowOnly(this.creditsMenu, false);
+
+    public void ShowTitle()
     {
-        this.winMenu.SetActive(false);
-        this.loseMenu.SetActive(false);
+        this.ShowOnly(this.titleMenu, false);
+        if (this.bestText != null)
+            this.bestText.text = this.rounds.BestScore > 0 ? $"Best: {this.rounds.BestScore} patients saved" : "";
+    }
+
+    //reload = clean slate
+    public void BackToTitle() => SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+
+    public void Quit() => Application.Quit();
+
+    private void ShowOnly(GameObject? panel, bool showHud)
+    {
+        this.titleMenu.SetActive(panel == this.titleMenu);
+        this.creditsMenu.SetActive(panel == this.creditsMenu);
+        this.winMenu.SetActive(panel == this.winMenu);
+        this.loseMenu.SetActive(panel == this.loseMenu);
+        if (this.hud != null)
+            this.hud.SetActive(showHud);
     }
 
 
     private void ShowWin(int saved)
     {
-        this.winMenu.SetActive(true);
+        this.ShowOnly(this.winMenu, true);
         if (this.winText != null)
             this.winText.text = $"Patient saved!\nPatients saved: {saved}\n\nClick to bring in the next patient";
     }
@@ -56,7 +91,7 @@ public class MenuManager : MonoBehaviour
 
     private void ShowLose(int saved, bool newBest)
     {
-        this.loseMenu.SetActive(true);
+        this.ShowOnly(this.loseMenu, true);
         if (this.loseText != null)
         {
             string best = newBest ? "NEW BEST!" : $"Best: {this.rounds.BestScore}";
