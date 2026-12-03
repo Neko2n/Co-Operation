@@ -48,10 +48,12 @@ Shader "Hidden/BlackHole"
 
                 // Pull: each pixel shows content from further out, so the scene drains inward (strongest near the centre)
                 float pull = smoothstep(0.05, 0.6, t);
-                float sampleR = r + pull * 0.12 / (r + 0.08);
+                float sampleR = r + pull * 0.05 / (r + 0.15);
 
                 // Swirl: rotate around the centre, harder the closer to the hole
-                float angle = pull * (5.0 / (r * 6.0 + 0.4) + _Time.y * 1.5);
+                // Driven by t (not pull, which tops out early) so it keeps accelerating until the screen is black
+                // 7t^2 sets the start/middle pace; 3t^7 barely matters until late, then ramps spin to ~5x the midpoint speed
+                float angle = (7.0 * t * t + 3.0 * pow(t, 7.0)) / (r * 4.0 + 0.5);
                 float s = sin(angle), c = cos(angle);
                 float2 dir = d / r;
                 dir = float2(dir.x * c - dir.y * s, dir.x * s + dir.y * c);

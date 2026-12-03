@@ -3497,6 +3497,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3000001002}
   - component: {fileID: 3000001003}
+  - component: {fileID: 3000001004}
   m_Layer: 0
   m_Name: Rewind Effect
   m_TagString: Untagged
@@ -3573,7 +3574,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-m_GameObject: {fileID: 3000001101}
+  m_GameObject: {fileID: 3000001101}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5c94737e3d8a4ba2b0a2ccf4cc7bc9ea, type: 3}
@@ -3598,7 +3599,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BlackHoleEffect
   game: {fileID: 394216949}
   rounds: {fileID: 1143062214}
-  collapseClip: {fileID: 0}
+  collapseClip: {fileID: 8300000, guid: 445a39cb734f11b4ca8bb353ec658e71, type: 3}
   durationSeconds: 2.5
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

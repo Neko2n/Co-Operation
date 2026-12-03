@@ -26,7 +26,8 @@ MonoBehaviour:
     probeVolumeBlendStatesCS: {fileID: 0}
   m_RendererFeatures:
   - {fileID: 4815162342000000001}
-  m_RendererFeatureMap: 017cbf62a3e4d242l
+  - {fileID: 4815162342000000002}
+  m_RendererFeatureMap: 017cbf62a3e4d242027cbf62a3e4d242
   xrSystemData: {fileID: 11400000, guid: 60e1133243b97e347b653163a8c01b64, type: 2}
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
   m_AssetVersion: 3
