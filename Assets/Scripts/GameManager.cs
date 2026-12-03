@@ -44,6 +44,7 @@ public partial class GameManager : MonoBehaviour
         }
 
         this.SecondsRemaining -= Time.deltaTime;
+        this.HoldClockIfUntimed();
         if (this.SecondsRemaining <= 0)
         {
             this.StartTimeUpBurst();

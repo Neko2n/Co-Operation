@@ -32,5 +32,6 @@ public class TimerBar : MonoBehaviour
         if (this.game.GameStarted && this.game.SecondsRemaining < this.panicSeconds)
             color = Color.Lerp(color, Color.white, (Mathf.Sin(Time.time * 20f) + 1f) * 0.25f);
         this.bar.color = color;
+        this.bar.enabled = !this.game.Untimed; //no clock on the practice patient
     }
 }
