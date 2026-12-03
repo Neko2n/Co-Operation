@@ -774,6 +774,7 @@ GameObject:
   - component: {fileID: 519420031}
   - component: {fileID: 519420029}
   - component: {fileID: 519420030}
+  - component: {fileID: 3000001202}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -3601,6 +3602,24 @@ MonoBehaviour:
   rounds: {fileID: 1143062214}
   collapseClip: {fileID: 8300000, guid: 445a39cb734f11b4ca8bb353ec658e71, type: 3}
   durationSeconds: 2.5
+--- !u!4 &3000001201 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3592326128696577551, guid: ea0e703ba42b4484d9674da833e4ef80, type: 3}
+  m_PrefabInstance: {fileID: 1633644750}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3000001202
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 519420028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 683f84e0c3de4876a20912d7ece80a00, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraPan
+  room: {fileID: 3000001201}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
