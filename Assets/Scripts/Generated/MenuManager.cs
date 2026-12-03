@@ -200,7 +200,7 @@ public class MenuManager : MonoBehaviour
         if (this.loseText != null)
         {
             string best = newBest ? "NEW BEST!" : $"Best: {this.rounds.BestScore}";
-            this.loseText.text = $"Time collapsed.\nPatients saved: {saved}\n{best}";
+            this.loseText.text = $"Patients saved: {saved}\n{best}";
         }
     }
 }
