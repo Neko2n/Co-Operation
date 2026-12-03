@@ -56,7 +56,7 @@ public partial class GameManager : MonoBehaviour
         if (this.IsScalpelDown(mouse))
             this.DrawAt(GameplayPlane.ScreenToPlane(Camera.main, mouse.position.ReadValue()), 0);
         else
-            this.tracingShape = null; //lifting the scalpel is safe; sliding off is punished
+            this.EndStroke(); //one stroke per shape: lifting mid-shape loses its progress; sliding off is punished
         this.UpdateGhosts(mouse);
     }
 
@@ -83,6 +83,8 @@ public partial class GameManager : MonoBehaviour
         foreach (ShapeBehaviour shape in this.shapes)
         {
             if (shape == null || this.completedShapes.Contains(shape))
+                continue;
+            if (this.IsLockedAwayFrom(shape, tracer))
                 continue;
             if (shape.Click(position, tracer) == null)
                 continue;
