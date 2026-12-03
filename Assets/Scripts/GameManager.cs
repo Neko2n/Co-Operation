@@ -32,6 +32,8 @@ public partial class GameManager : MonoBehaviour
     {
         if (!this.GameStarted)
             return;
+        if (this.TickRewindPause())
+            return;
 
         if (this.shapes.Count > 0 && this.completedShapes.Count >= this.shapes.Count)
         {
@@ -66,6 +68,7 @@ public partial class GameManager : MonoBehaviour
         this.completedShapes.Clear();
         this.tracingShape = null;
         this.ClearGhosts();
+        this.StopRewindPause();
         this.GameStarted = true;
     }
 
