@@ -56,9 +56,11 @@ public class Narrator : MonoBehaviour
         {
             if (round == 1) this.Say("Carefully trace each incision. Do not cut outside of the demarcation.");
             if (round == 2) this.Say("This patient requires two incisions.");
-            if (round == 3) this.Say("You're doing great.");
+            if (round == 3) this.Say("You're doing great.", Mood.Happy);
             if (round == 4) this.Say("Precision first. This patient's not looking good.", Mood.Unhappy);
-            if (round == 3) this.Say("Good luck.");
+            if (round == 5) this.Say("Something's fishy about this one.", Mood.Unhappy);
+            if (round == 6) this.Say("Good luck.");
+            if (round == 10) this.Say("Surprised you've made it this far.");
         };
         this.game.ShapeMissed += _ => this.Say("Hiring you was a mistake.", Mood.Unhappy);
         this.game.ShapeCompleted += _ => this.Say("Well cut.");
