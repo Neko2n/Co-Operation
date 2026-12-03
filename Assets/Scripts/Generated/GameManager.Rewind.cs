@@ -42,7 +42,7 @@ public partial class GameManager
     private void UpdateGhosts(Mouse mouse)
     {
         float time = this.TotalSeconds - this.SecondsRemaining;
-        Vector2 position = Camera.main.ScreenToWorldPoint(mouse.position.ReadValue());
+        Vector2 position = GameplayPlane.ScreenToPlane(Camera.main, mouse.position.ReadValue());
         this.recording.Add(new MouseSample(time, position, mouse.leftButton.isPressed));
 
         for (int i = 0; i < this.ghosts.Count; i++)
@@ -118,7 +118,7 @@ public partial class GameManager
     //force ghost cursor to show the players cursor sprites at same size as the real cursor
     private void InitGhostCursor(SpriteRenderer cursor)
     {
-        float pixelsPerUnit = Screen.height / (2f * Camera.main.orthographicSize);
+        float pixelsPerUnit = Screen.height / (2f * GameplayPlane.HalfHeight(Camera.main));
         this.ghostSpriteUp ??= this.ghostCursorUp.CreateSprite(pixelsPerUnit);
         this.ghostSpriteDown ??= this.ghostCursorDown.CreateSprite(pixelsPerUnit);
         cursor.transform.localScale = Vector3.one;

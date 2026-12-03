@@ -139,7 +139,7 @@ public class RoundManager : MonoBehaviour
         this.spawned.Clear();
 
         Camera cam = Camera.main;
-        float halfHeight = cam.orthographicSize;
+        float halfHeight = GameplayPlane.HalfHeight(cam);
         float halfWidth = halfHeight * cam.aspect;
         Vector2 center = cam.transform.position;
         float minX = center.x - halfWidth + this.edgeMargin;

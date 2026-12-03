@@ -50,7 +50,7 @@ public partial class GameManager : MonoBehaviour
         if (mouse == null)
             return;
         if (mouse.leftButton.isPressed)
-            this.DrawAt(Camera.main.ScreenToWorldPoint(mouse.position.ReadValue()), 0);
+            this.DrawAt(GameplayPlane.ScreenToPlane(Camera.main, mouse.position.ReadValue()), 0);
         else
             this.tracingShape = null; //lifting the scalpel is safe; sliding off is punished
         this.UpdateGhosts(mouse);
