@@ -3532,6 +3532,22 @@ MonoBehaviour:
   rewindClip: {fileID: 8300000, guid: 431a98445111c7149aab6d880c0087a3, type: 3}
   dropClip: {fileID: 8300000, guid: c6f397e1bccf8314f9d678320845e7de, type: 3}
   fadeSeconds: 0.3
+--- !u!114 &3000001004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3000001001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9365c940e3854e9aad7bbcf1de3ecc01, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BlackHoleEffect
+  game: {fileID: 394216949}
+  rounds: {fileID: 1143062214}
+  collapseClip: {fileID: 0}
+  durationSeconds: 2.5
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
