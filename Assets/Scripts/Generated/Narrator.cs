@@ -28,25 +28,27 @@ public class Narrator : MonoBehaviour
 
         this.rounds.RoundStarted += round =>
         {
-            if (round == 1) this.Say("Listen. Carefully trace each incision. Do not cut outside of the demarcation, or we will be forced to restart.");
+            if (round == 1) this.Say("Carefully trace each incision. Do not cut outside of the demarcation.");
             if (round == 2) this.Say("This patient requires two incisions.");
-            if (round == 4) this.Say("This one's a doozy. Precision first!");
+            if (round == 3) this.Say("You're doing great.");
+            if (round == 4) this.Say("Precision first. This patient's not looking good.");
+            if (round == 3) this.Say("Good luck.");
         };
-        this.game.ShapeMissed += _ => this.Say("You-- !? Why would you injure the patient!");
+        this.game.ShapeMissed += _ => this.Say("Hiring you was a mistake.");
         this.game.ShapeCompleted += _ => this.Say("Well cut.");
         this.game.Rewound += ghosts =>
         {
             if (ghosts == 1)
             {
-                this.SayNow("We're out of time! I'm sending you back.");
-                this.Say("This cursor is you, from before. Sometimes two scalpels is better than one.");
-                this.Say("If your blades touch, the universe collapses.");
+                this.SayNow("Patient's gone. I'm sending you back.");
+                this.Say("That's you, from before. You'll be helping yourself save the patient in time.");
+                this.Say("But if your blades touch, the universe collapses.");
                 this.Say("No I'm not joking.");
             }
-            if (ghosts == 3) this.Say("Three of you now. Careful.");
+            if (ghosts == 3) this.Say("It's getting cramped in here. Careful.");
         };
         this.rounds.RoundWon += _ => this.Say("Patient is stable. Well done.");
-        this.rounds.RunEnded += (_, _) => this.SayNow("Good job. . . . . NOT. Jackass.", false);
+        this.rounds.RunEnded += (_, _) => this.SayNow("You're fired.", false);
     }
 
     void Update()
