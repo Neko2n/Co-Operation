@@ -62,7 +62,7 @@ public class AchievementManager : MonoBehaviour
         {
             if (saved >= 5) this.Unlock("round5");
             if (saved >= 10) this.Unlock("round10");
-            if (!this.mistake) this.Unlock("flawless");
+            if (!this.mistake && this.rounds.Round > 1) this.Unlock("flawless"); //not the practice round
             if (this.game.GhostCount >= 5) this.Unlock("crowd");
         };
         this.RefreshList();
