@@ -56,7 +56,7 @@ public partial class GameManager : MonoBehaviour
         if (this.IsScalpelDown(mouse))
             this.DrawAt(GameplayPlane.ScreenToPlane(Camera.main, mouse.position.ReadValue()), 0);
         else
-            this.EndStroke(); //one stroke per shape: lifting mid-shape loses its progress; sliding off is punished
+            this.EndStroke(); //one stroke per shape: lifting mid-shape is a miss, same as sliding off
         this.UpdateGhosts(mouse);
     }
 
@@ -106,7 +106,7 @@ public partial class GameManager : MonoBehaviour
         //slid off the shape you were tracing = shape progress is lost
         if (this.tracingShape != null && !onTracingShape && !this.completedShapes.Contains(this.tracingShape))
         {
-            this.tracingShape.ResetShape();
+            this.ApplyMissPenalty();
             this.ShapeMissed?.Invoke(this.tracingShape);
             this.tracingShape = null;
             this.CancelScalpelHold();
