@@ -2375,11 +2375,11 @@ MonoBehaviour:
   <TotalSeconds>k__BackingField: 20
   ghostCursor: {fileID: 900000003, guid: bab106fb85014e918ec1b01e05e944f8, type: 3}
   ghostCursorUp:
-    texture: {fileID: 2800000, guid: 438c57209874b5f4583609ed0c6b230b, type: 3}
-    hotspot: {x: 130, y: 130}
+    texture: {fileID: 2800000, guid: 025ec564924c46138984f6dec9776ac7, type: 3}
+    hotspot: {x: 22, y: 22}
   ghostCursorDown:
-    texture: {fileID: 2800000, guid: 7789f4b332ccf3b48b901b588d4332ed, type: 3}
-    hotspot: {x: 130, y: 130}
+    texture: {fileID: 2800000, guid: 25fd24968c6143228c38a861e11af82b, type: 3}
+    hotspot: {x: 22, y: 22}
   missPenaltySeconds: 1
   rewindPauseSeconds: 3
   rewindPlaybackAcceleration: 4
@@ -2955,11 +2955,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CursorManager
   mouseUp:
-    texture: {fileID: 2800000, guid: 438c57209874b5f4583609ed0c6b230b, type: 3}
-    hotspot: {x: 130, y: 130}
+    texture: {fileID: 2800000, guid: 025ec564924c46138984f6dec9776ac7, type: 3}
+    hotspot: {x: 22, y: 22}
   mouseDown:
-    texture: {fileID: 2800000, guid: 7789f4b332ccf3b48b901b588d4332ed, type: 3}
-    hotspot: {x: 130, y: 130}
+    texture: {fileID: 2800000, guid: 25fd24968c6143228c38a861e11af82b, type: 3}
+    hotspot: {x: 22, y: 22}
   cursorMode: 0
 --- !u!4 &502485654
 Transform:
