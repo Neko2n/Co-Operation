@@ -330,7 +330,7 @@ public class ShapeBehaviour : MonoBehaviour
         internal void Connect(ShapeNode next)
         {
             Next = next;
-            float length = Vector2.Distance(Transform.position, next.Transform.position);
+            float length = Vector2.Distance(GameplayPlane.ToPlane(Transform.position), GameplayPlane.ToPlane(next.Transform.position));
             bins = new bool[Mathf.Max(1, Mathf.CeilToInt(length / successRadius))];
             ResetProgress();
         }
@@ -391,8 +391,8 @@ public class ShapeBehaviour : MonoBehaviour
             if (Next == null || Transform == null || Next.Transform == null)
                 return false;
 
-            Vector2 a = Transform.position;
-            Vector2 b = Next.Transform.position;
+            Vector2 a = GameplayPlane.ToPlane(Transform.position);
+            Vector2 b = GameplayPlane.ToPlane(Next.Transform.position);
             Vector2 segment = b - a;
             float lengthSq = segment.sqrMagnitude;
 

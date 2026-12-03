@@ -57,7 +57,7 @@ public partial class GameManager
                 if (ghost.cursor != null)
                 {
                     ghost.cursor.enabled = true;
-                    ghost.cursor.transform.position = sample.position;
+                    ghost.cursor.transform.position = GameplayPlane.ToWorld(sample.position);
                     ghost.cursor.sprite = sample.pressed ? this.ghostSpriteDown : this.ghostSpriteUp;
                 }
                 if (sample.pressed)
@@ -176,7 +176,7 @@ public partial class GameManager
 
         MouseSample sample = ghost.samples[this.rewindSampleIndex];
         ghost.cursor.enabled = true;
-        ghost.cursor.transform.position = sample.position;
+        ghost.cursor.transform.position = GameplayPlane.ToWorld(sample.position);
         ghost.cursor.sprite = sample.pressed ? this.ghostSpriteDown : this.ghostSpriteUp;
     }
 
@@ -210,6 +210,7 @@ public partial class GameManager
         this.ghostSpriteUp ??= this.ghostCursorUp.CreateSprite(pixelsPerUnit);
         this.ghostSpriteDown ??= this.ghostCursorDown.CreateSprite(pixelsPerUnit);
         cursor.transform.localScale = Vector3.one;
+        cursor.transform.rotation = GameplayPlane.Rotation; //lie flat on the plane, facing the camera
         cursor.sprite = this.ghostSpriteUp;
     }
 

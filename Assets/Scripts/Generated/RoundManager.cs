@@ -147,7 +147,7 @@ public class RoundManager : MonoBehaviour
         Camera cam = Camera.main;
         float halfHeight = GameplayPlane.HalfHeight(cam);
         float halfWidth = halfHeight * cam.aspect;
-        Vector2 center = cam.transform.position;
+        Vector2 center = GameplayPlane.ToPlane(cam.transform.position);
         float minX = center.x - halfWidth + this.edgeMargin;
         float maxX = center.x + halfWidth - this.edgeMargin;
         float minY = center.y - halfHeight + this.edgeMargin;
@@ -170,6 +170,7 @@ public class RoundManager : MonoBehaviour
         {
             ShapeBehaviour shape = Instantiate(this.shapePrefab, this.transform);
             shape.name = $"Shape {i + 1}";
+            shape.transform.rotation = GameplayPlane.Rotation; //lay flat before generating so node positions are on the plane
 
             bool fitted = false;
             float cap = radiusCap;
@@ -181,7 +182,7 @@ public class RoundManager : MonoBehaviour
                     candidate => this.LiesOnPatient(shape, candidate));
                 if (fitted)
                 {
-                    shape.transform.position = spot;
+                    shape.transform.position = GameplayPlane.ToWorld(spot);
                     placed.Add((spot, extent));
                 }
                 cap *= 0.8f; //didn't fit, try smaller shape
@@ -238,13 +239,13 @@ public class RoundManager : MonoBehaviour
             return true;
 
         const int samplesPerLine = 6;
-        Vector2 origin = shape.transform.position;
+        Vector2 origin = GameplayPlane.ToPlane(shape.transform.position);
         foreach (ShapeBehaviour.ShapeNode node in shape.Nodes)
         {
             if (node.Next == null)
                 continue;
-            Vector2 a = (Vector2)node.Transform.position - origin + spot;
-            Vector2 b = (Vector2)node.Next.Transform.position - origin + spot;
+            Vector2 a = GameplayPlane.ToPlane(node.Transform.position) - origin + spot;
+            Vector2 b = GameplayPlane.ToPlane(node.Next.Transform.position) - origin + spot;
             for (int s = 0; s < samplesPerLine; s++)
             {
                 if (!this.patient.IsOverFish(Vector2.Lerp(a, b, (float)s / samplesPerLine)))
